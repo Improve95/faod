@@ -1,0 +1,26 @@
+task1:
+clojure -M -i /Users/improvemac/Documents/coding/clojure/l1/task1.clj -r
+(in-ns 'task1)
+
+1.
+(free-vars (variable 'y))
+
+(free-vars (lambda 'x (variable 'x)))
+(free-vars (lambda 'x (variable 'y)))
+
+(free-vars (app (variable 'x) (variable 'y)))
+
+2.
+(naive-substitute (variable 'x) 'x (variable 'y))
+
+(naive-substitute (lambda 'x (variable 'x)) 'x (variable 'y))
+
+(naive-substitute (lambda 'z (variable 'x)) 'x (variable 'y))
+
+(naive-substitute (app (lambda 'x (variable 'x)) (variable 'x)) 'x (variable 'y))
+
+clojure -M -i /Users/improvemac/Documents/coding/clojure/l2/task2.clj -r
+(in-ns 'task2)
+
+(generate-strings [\a \b] 0)
+(generate-strings [\a \b \c \d] 3)
