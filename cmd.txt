@@ -19,8 +19,21 @@ clojure -M -i /Users/improvemac/Documents/coding/clojure/l1/task1.clj -r
 
 (naive-substitute (app (lambda 'x (variable 'x)) (variable 'x)) 'x (variable 'y))
 
-clojure -M -i /Users/improvemac/Documents/coding/clojure/l2/task2.clj -r
+clojure -M -i /Users/improvemac/Documents/coding/faod/task2.clj -r
 (in-ns 'task2)
 
 (generate-strings [\a \b] 0)
 (generate-strings [\a \b \c \d] 3)
+
+(generate-strings-fp [\a \b \c \d] 3)
+
+(eval-expression '(1 + 4 * 3 - 5 / 2))
+
+3.
+clojure -M -i /Users/improvemac/Documents/coding/faod/task3.clj -r
+(in-ns 'task3)
+
+(def F (memoized-integral (fn [t] (println "Считаю f в точке" t) t) 0.125)) 
+(F 0.25)
+
+((lazy-integral identity 0.1) 0.25)

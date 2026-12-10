@@ -18,7 +18,7 @@
           (if-let [sample (get samples index)]
             sample
             (let [sample (if (empty? samples)
-                           @origin
+                           origin
                            (next-sample f step (count samples) (peek samples)))
                   extended (conj samples sample)]
               (reset! cache extended)
@@ -30,7 +30,7 @@
                   (lazy-seq
                     (samples-from (inc index)
                                   (next-sample f step (inc index) sample)))))]
-    (let [samples (lazy-seq (samples-from 0 @origin))]
+    (let [samples (samples-from 0 origin)]
       (fn [index] (nth samples index)))))
 
 (defn- grid-index [distance step]
@@ -45,7 +45,7 @@
   (let [step (double step)]
     (when-not (and (Double/isFinite step) (pos? step))
       (throw (ex-info "Шаг интегрирования должен быть конечным и положительным" {:step step})))
-    (let [origin (delay [0.0 (double (f 0.0)) 0.0])
+    (let [origin [0.0 (double (f 0.0)) 0.0]
           positive-grid (make-grid f step origin)
           negative-grid (make-grid f (- step) origin)]
       (fn [x]
