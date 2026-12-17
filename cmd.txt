@@ -1,5 +1,5 @@
 task1:
-clojure -M -i /Users/improvemac/Documents/coding/clojure/l1/task1.clj -r
+clojure -M -i /Users/improvemac/Documents/coding/faod/task1.clj -r
 (in-ns 'task1)
 
 1.
@@ -33,7 +33,14 @@ clojure -M -i /Users/improvemac/Documents/coding/faod/task2.clj -r
 clojure -M -i /Users/improvemac/Documents/coding/faod/task3.clj -r
 (in-ns 'task3)
 
-(def F (memoized-integral (fn [t] (println "Считаю f в точке" t) t) 0.125)) 
+(def F (memoized-integral (fn [t] (println "Считаю f в точке" t) t) 0.125))
 (F 0.25)
 
 ((lazy-integral identity 0.1) 0.25)
+
+4.
+clojure -M -i /Users/improvemac/Documents/coding/faod/task4.clj -r
+(in-ns 'task4)
+
+(eval-expression '(x + 4 * y - 5 / 2) '{x 10 y 4})
+(let [x 10 y 4] (infix (x + 4 * y - 5 / 2)))
